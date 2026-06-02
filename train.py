@@ -1,14 +1,18 @@
 import os
 import cv2
 import numpy as np
-from sklearn import svm
 import pickle
+
+from sklearn.svm import LinearSVC
+from sklearn.metrics import accuracy_score
 
 DATASET_PATH = "dataset/PetImages"
 IMG_SIZE = 32
 
 X = []
 y = []
+
+print("Loading images...")
 
 for folder in os.listdir(DATASET_PATH):
 
@@ -44,16 +48,22 @@ for folder in os.listdir(DATASET_PATH):
         except:
             pass
 
-print(f"Total Images Loaded: {len(X)}")
-
 X = np.array(X)
 y = np.array(y)
 
+print(f"Total Images Loaded: {len(X)}")
+
 print("Training SVM...")
 
-model = svm.LinearSVC(max_iter=5000)
+model = LinearSVC(max_iter=5000)
 
 model.fit(X, y)
+
+predictions = model.predict(X)
+
+accuracy = accuracy_score(y, predictions)
+
+print(f"Training Accuracy: {accuracy * 100:.2f}%")
 
 os.makedirs("model", exist_ok=True)
 
@@ -61,3 +71,4 @@ with open("model/svm_model.pkl", "wb") as f:
     pickle.dump(model, f)
 
 print("Model trained successfully!")
+print("Model saved in model/svm_model.pkl")

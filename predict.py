@@ -1,5 +1,4 @@
 import cv2
-import numpy as np
 import pickle
 
 IMG_SIZE = 32
@@ -22,6 +21,6 @@ img = img.flatten().reshape(1, -1)
 prediction = model.predict(img)
 
 if prediction[0] == 0:
-    print("Cat 🐱")
+    print("Prediction: Cat 🐱")
 else:
-    print("Dog 🐶")
+    print("Prediction: Dog 🐶")

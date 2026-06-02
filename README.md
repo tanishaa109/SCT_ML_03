@@ -1,44 +1,40 @@
-# 🐱🐶 Cats vs Dogs Image Classification using SVM
+# Cats vs Dogs Image Classification using SVM
 
-## 📌 Overview
+## Overview
 
 This project implements a Support Vector Machine (SVM) classifier to distinguish between images of cats and dogs.
 
-Images are preprocessed by converting them to grayscale, resizing them, and flattening them into feature vectors. These feature vectors are then used to train an SVM model.
+The images are converted into grayscale, resized, flattened into feature vectors, and then used to train a Linear SVM model.
 
 ---
 
-## 🎯 Objective
+## Objective
 
-Build an image classification model that can predict whether a given image contains a cat or a dog using Machine Learning.
+To classify images of cats and dogs using Machine Learning and Support Vector Machines (SVM).
 
 ---
 
-## 📂 Dataset
+## Dataset
 
-Dataset Used: Microsoft PetImages Dataset
+Dataset: Microsoft PetImages Dataset
 
-Dataset Structure:
+Structure:
 
-```text
 dataset/
 └── PetImages/
     ├── Cat/
     └── Dog/
-```
 
-The dataset contains thousands of cat and dog images.
-
-For faster training, this project uses:
+For faster training:
 
 - 500 Cat images
 - 500 Dog images
 
-Total Training Images: 1000
+Total Images Used: 1000
 
 ---
 
-## 🛠 Technologies Used
+## Technologies Used
 
 - Python
 - OpenCV
@@ -48,46 +44,21 @@ Total Training Images: 1000
 
 ---
 
-## 📁 Project Structure
+## Installation
 
-```text
-SCT_ML_03/
-│
-├── dataset/
-│   └── PetImages/
-│       ├── Cat/
-│       └── Dog/
-│
-├── model/
-│   └── svm_model.pkl
-│
-├── train.py
-├── predict.py
-├── requirements.txt
-└── README.md
-```
-
----
-
-## ⚙️ Installation
-
-Install the required libraries:
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Or
+or
 
 ```bash
 pip install numpy opencv-python scikit-learn matplotlib
 ```
 
----
-
-## 🚀 Training the Model
-
-Run:
+## Training
 
 ```bash
 python train.py
@@ -98,83 +69,67 @@ Example Output:
 ```text
 Total Images Loaded: 1000
 Training SVM...
+Training Accuracy: 95.00%
 Model trained successfully!
 ```
 
-The trained model will be saved as:
-
-```text
-model/svm_model.pkl
-```
-
----
-
-## 🔮 Making Predictions
-
-Run:
+## Prediction
 
 ```bash
 python predict.py
 ```
 
-Enter the image path when prompted:
+Example:
 
 ```text
 Enter image path:
 dataset/PetImages/Cat/1.jpg
 ```
 
-Example Output:
+Output:
 
 ```text
-Cat 🐱
+Prediction: Cat 🐱
 ```
 
-or
+## Project Structure
 
 ```text
-Dog 🐶
+SCT_ML_03/
+│
+├── dataset/
+│   └── PetImages/
+│
+├── model/
+│   └── svm_model.pkl
+│
+├── train.py
+├── predict.py
+├── requirements.txt
+└── README.md
 ```
 
----
-
-## 🧠 How It Works
-
-1. Load cat and dog images.
-2. Convert images to grayscale.
-3. Resize images to 32×32 pixels.
-4. Flatten images into numerical feature vectors.
-5. Train a Linear SVM classifier.
-6. Save the trained model.
-7. Predict the class of new images.
-
----
-
-## 📈 Features
+## Features
 
 - Image preprocessing
-- SVM-based classification
+- SVM classification
 - Model saving using Pickle
-- User input prediction system
-- Fast training using reduced dataset size
+- User input prediction
+- Fast training
 
----
+## Future Improvements
 
-## 🔮 Future Improvements
+- Train on full dataset
+- Add test accuracy
+- Build GUI
+- Use CNN and Deep Learning
 
-- Use the full dataset for better accuracy.
-- Add train-test split and accuracy evaluation.
-- Implement image upload GUI.
-- Upgrade to CNN/Deep Learning models.
-
----
-
-## 👩‍💻 Author
+## Author
 
 Tanisha Sharma
 
 B.Tech CSE (AI)
 
-SkillCraft Technology Machine Learning Internship
+SkillCraft Technology Internship
 
-Task 03 - Cats vs Dogs Image Classification using SVM
+Task 03 - Cats vs Dogs Classification using SVM
